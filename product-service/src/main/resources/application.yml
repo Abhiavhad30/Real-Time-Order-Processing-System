@@ -1,0 +1,34 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: PRODUCT-SERVICE
+
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/Order-Processing-System
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: '*'
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+jwt:
+  secret: fC8vN2qT6kR9pX4mZ1sJ7bL0wY3hD5uA8nF2rV6tG0eQ1xS4yH9jK3mP7zL8cW1myKeysafe
+  expiration-ms: 3600000  # 1 hour
+
+product:
+  topic:
+    updated: product-updated

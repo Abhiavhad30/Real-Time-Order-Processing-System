@@ -1,0 +1,41 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: auth-service
+
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/Order-Processing-System
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: abhijitavhad727@gmail.com
+    password: vnyetskxxulnlwsa
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+          connectiontimeout: 5000
+          timeout: 3000
+          writetimeout: 5000
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+
+jwt:
+  secret: fC8vN2qT6kR9pX4mZ1sJ7bL0wY3hD5uA8nF2rV6tG0eQ1xS4yH9jK3mP7zL8cW1myKeysafe
+  expiration-ms: 3600000  # 1 hour
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+    com.example.auth-service: DEBUG
